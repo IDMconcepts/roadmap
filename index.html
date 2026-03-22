@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            background: linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            color: #0a0a0a;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: #666;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 120px;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* Central Line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                #e0e0e0 5%, 
+                #e0e0e0 95%, 
+                transparent 100%);
+            top: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.15s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.25s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.35s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.45s; }
+        .timeline-item:nth-child(9) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(10) { animation-delay: 0.55s; }
+        .timeline-item:nth-child(11) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(12) { animation-delay: 0.65s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Timeline Node */
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border: 3px solid #0a0a0a;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 0 4px rgba(255,255,255,1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-node {
+            transform: translateX(-50%) scale(1.3);
+            background: #0a0a0a;
+            box-shadow: 0 0 0 6px rgba(10,10,10,0.1);
+        }
+
+        /* Content Cards */
+        .timeline-content {
+            width: 42%;
+            padding: 32px;
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            border-color: #e0e0e0;
+        }
+
+        .phase-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #999;
+            margin-bottom: 12px;
+            padding: 4px 12px;
+            background: #f8f8f8;
+            border-radius: 20px;
+        }
+
+        .timeline-content h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0a0a0a;
+            letter-spacing: -0.01em;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 16px;
+            padding: 0;
+        }
+
+        .timeline-item:nth-child(odd) .feature-list {
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .feature-list {
+            text-align: left;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding: 6px 0;
+            color: #555;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline-item:nth-child(odd) .feature-list li {
+            justify-content: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .feature-list li::before {
+            content: '—';
+            color: #ccc;
+            font-weight: 300;
+        }
+
+        /* Status Indicators */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .status.completed { color: #10b981; }
+        .status.in-progress { color: #f59e0b; }
+        .status.in-progress .status-dot { background: #f59e0b; animation: pulse 2s infinite; }
+        .status.upcoming { color: #6b7280; }
+        .status.upcoming .status-dot { background: #d1d5db; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Date Badge */
+        .date-badge {
+            position: absolute;
+            top: 32px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #999;
+            white-space: nowrap;
+        }
+
+        .timeline-item:nth-child(odd) .date-badge {
+            right: -120px;
+        }
+
+        .timeline-item:nth-child(even) .date-badge {
+            left: -120px;
+        }
+
+        /* Connecting Lines */
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            width: 40px;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -40px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 0.875rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-node {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 60px !important;
+                margin-right: 0 !important;
+                text-align: left !important;
+            }
+
+            .timeline-item:nth-child(odd) .feature-list,
+            .timeline-item:nth-child(even) .feature-list {
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd) .feature-list li,
+            .timeline-item:nth-child(even) .feature-list li {
+                justify-content: flex-start;
+                flex-direction: row;
+            }
+
+            .date-badge {
+                position: static;
+                display: block;
+                margin-bottom: 12px;
+                color: #999;
+            }
+
+            .timeline-item:nth-child(odd) .date-badge,
+            .timeline-item:nth-child(even) .date-badge {
+                left: auto;
+                right: auto;
+            }
+
+            .timeline-content::before {
+                left: -40px !important;
+                right: auto !important;
+                width: 30px;
+            }
+        }
+
+        /* Scroll Progress Indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: #0a0a0a;
+            z-index: 1000;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <header>
+        <h1>Project Roadmap</h1>
+        <p class="subtitle">A clear vision of our journey ahead, from foundation to future expansion.</p>
+    </header>
+
+    <div class="timeline-container">
+        <div class="timeline">
+            
+            <!-- Phase 1 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">03/23/2026</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 01</span>
+                    <h2>Consultation</h2>
+                    <p>Working on Quick-to-Complete Tasks</p>
+                    <ul class="feature-list">
+                        <li>Labor Board - Consult</li>
+                        <li>Promissory Note - Legal Action</li>
+                        <li>Property Damage - Consult</li>
+                        <li>Real Estate - Wholesale Packaging</li>
+                        <li>Definition of Compensation / Equity</li>
+                        <li>Review of Project Roadmap</li>
+
+                    </ul>
+                    <div class="status completed">
+                        <span class="status-dot"></span>
+                        In Progress
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">03/28/2026</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 02</span>
+                    <h2>C-Ya Front-End / Investor Deck / Promotional / Enrollment</h2>
+                    <p>Tools for Phase 1 of C-Ya</p>
+                    <ul class="feature-list">
+                        <li>Usable, hosted front-end and example destination page.</li>
+                        <li>A presentation for destinations to view (web), also can double for investors</li>
+                        <li>Promotional materials that can be used when on location at destinations (qr code, etc)</li>
+                        <li>A fully functional enrollment platform so that we can get the necessary information from destinations to plug into the platform</li>
+                    </ul>
+                    <div class="status completed">
+                        <span class="status-dot"></span>
+                        Future
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">Apr TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 03</span>
+                    <h2>C-Ya Launch to Public</h2>
+                    <p>Full deployment of a full scale international travel platform</p>
+                    <ul class="feature-list">
+                        <li>Payment Processing</li>
+                        <li>Destination Enrollment Function</li>
+                        <li>Legal and Core Competency</li>
+                    </ul>
+                    <div class="status in-progress">
+                        <span class="status-dot"></span>
+                        This One is Huge.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">Apr TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 04</span>
+                    <h2>FoodLink Front-End / Investor Deck / Promotional / Enrollment</h2>
+                    <p>Tools for Phase 1 of FoodLink</p>
+                    <ul class="feature-list">
+                        <li>Usable, hosted front-end and example destination page.</li>
+                        <li>A presentation for destinations to view (web), also can double for investors</li>
+                        <li>Promotional materials that can be used when on location at destinations (qr code, etc)</li>
+                        <li>A fully functional enrollment platform so that we can get the necessary information from destinations to plug into the platform</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 5 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">Apr TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 05</span>
+                    <h2>Strategy Planning</h2>
+                    <p>New Business Strategy</p>
+                    <ul class="feature-list">
+                        <li>Full Service Marketing / AI Consultation</li>
+                        <li>Manufacturing Sales Channels (Influencer, Entrepreneur, FBA, B2B)</li>
+                        <li>CBD/Hemp/Commodities</li>
+                        <li>Sales Funnel Discussion</li>
+                        <li>Wholesale Real Estate</li>
+                        <li>Finalize Partnership Agreement</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 6 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">May 1</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 06</span>
+                    <h2>Milestone / Progress Check-up</h2>
+                    <p>Progress Report / Timeline Analysis</p>
+                    <ul class="feature-list">
+                        <li>Goalsetting: C-Ya</li>
+                        <li>Goalsetting: FoodLink</li>
+                        <li>Progress Report / Analysis</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 7 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">May 2</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 07</span>
+                    <h2>Profit Analysis / Strategy</h2>
+                    <p>I </p>
+                    <ul class="feature-list">
+                        <li>Identify Key Performance Indicators</li>
+                        <li>Identify Bottlenecks</li>
+                        <li>Enhance/Shift Focus Accordingly</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 8 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">May TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 08</span>
+                    <h2>Business #3 Front End</h2>
+                    <p>Web Front End for Biz#3</p>
+                    <ul class="feature-list">
+                        <li>Usable, hosted front-end and example destination page.</li>
+                        <li>A presentation for destinations to view (web), also can double for investors</li>
+                        <li>Promotional materials that can be used when on location at destinations (qr code, etc)</li>
+                        <li>A fully functional enrollment platform so that we can get the necessary information from destinations to plug into the platform</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 9 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">May TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 09</span>
+                    <h2>Business #3 Launch</h2>
+                    <p>Launch of Biz#3</p>
+                    <ul class="feature-list">
+                        <li>Full functionality of all necessary processes</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 10 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">May TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 10</span>
+                    <h2>Structure Analysis</h2>
+                    <p>Now we have the backbone(s) built, we need to focus on structure to enhance growth</p>
+                    <ul class="feature-list">
+                        <li>Staff/Team Requirements</li>
+                        <li>Sales Funnel and Marketing Analysis</li>
+                        <li>Calculation of ROI on Advertising Spend</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 11 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 11</span>
+                    <h2>TBD</h2>
+                    <p>TBD</p>
+                    <ul class="feature-list">
+                        <li>TBD</li>
+                        <li>TBD</li>
+                        <li>TBD</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 12 -->
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="date-badge">TBD</div>
+                <div class="timeline-content">
+                    <span class="phase-label">Phase 12</span>
+                    <h2>TBD</h2>
+                    <p>TBD</p>
+                    <ul class="feature-list">
+                        <li>TBD</li>
+                        <li>TBD</li>
+                        <li>TBD</li>
+                    </ul>
+                    <div class="status upcoming">
+                        <span class="status-dot"></span>
+                        Upcoming
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Eazy LTD. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
